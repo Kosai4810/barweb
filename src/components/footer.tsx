@@ -1,40 +1,44 @@
 import Link from "next/link";
-import { Phone, Mail, Wine } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail } from "lucide-react";
 import { navItems, siteConfig } from "@/lib/site-data";
 
 export function Footer() {
   return (
-    <footer className="bg-[#050505] text-white">
+    <footer className="bg-[#0f0c08] text-[var(--text-primary)]">
       {/* Main Footer */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
           {/* Brand Column */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-2">
-              <Wine size={32} className="text-amber-400" />
-              <span className="text-2xl font-black text-white">
-                Bar<span className="text-amber-400">ウェブ</span>
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <Image
+                src="/images/barweb-logo.png"
+                alt="Barウェブ"
+                width={180}
+                height={45}
+                className="h-10 w-auto"
+              />
             </Link>
-            <p className="mt-6 text-base leading-relaxed text-gray-400 max-w-sm">
+            <p className="mt-6 text-base leading-relaxed text-[var(--text-secondary)] max-w-sm">
               Bar専門のホームページ制作。お店の雰囲気をそのまま伝え、新規のお客様が来店したくなるサイトを低価格で制作します。
             </p>
             <div className="mt-6 space-y-3">
               <a
                 href={siteConfig.phoneHref}
-                className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors"
+                className="flex items-center gap-3 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10">
-                  <Phone size={18} className="text-amber-400" />
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-[var(--border)]">
+                  <Phone size={18} className="text-[var(--primary)]" />
                 </div>
                 <span className="font-bold">{siteConfig.phone}</span>
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors"
+                className="flex items-center gap-3 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10">
-                  <Mail size={18} className="text-amber-400" />
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-[var(--border)]">
+                  <Mail size={18} className="text-[var(--primary)]" />
                 </div>
                 <span className="font-bold">{siteConfig.email}</span>
               </a>
@@ -43,7 +47,7 @@ export function Footer() {
 
           {/* Navigation Links */}
           <div>
-            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-bold text-[var(--text-muted)] uppercase tracking-wider mb-4">
               ページ一覧
             </h3>
             <nav className="grid gap-2">
@@ -51,7 +55,7 @@ export function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-gray-400 hover:text-amber-400 hover:translate-x-1 transition-all font-medium"
+                  className="text-[var(--text-secondary)] hover:text-[var(--primary-light)] hover:translate-x-1 transition-all font-medium"
                 >
                   {item.label}
                 </Link>
@@ -61,33 +65,33 @@ export function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-bold text-[var(--text-muted)] uppercase tracking-wider mb-4">
               法的情報
             </h3>
             <nav className="grid gap-2">
               <Link
                 href="/legal/tokushoho"
-                className="text-gray-400 hover:text-amber-400 hover:translate-x-1 transition-all font-medium"
+                className="text-[var(--text-secondary)] hover:text-[var(--primary-light)] hover:translate-x-1 transition-all font-medium"
               >
                 特定商取引法に基づく表記
               </Link>
               <Link
                 href="/legal/privacy"
-                className="text-gray-400 hover:text-amber-400 hover:translate-x-1 transition-all font-medium"
+                className="text-[var(--text-secondary)] hover:text-[var(--primary-light)] hover:translate-x-1 transition-all font-medium"
               >
                 プライバシーポリシー
               </Link>
             </nav>
 
             {/* CTA in Footer */}
-            <div className="mt-8 p-5 rounded-2xl bg-gradient-to-br from-amber-600/20 to-amber-600/5 border border-amber-500/20">
-              <p className="text-sm font-bold text-amber-400 mb-2">まずは無料相談</p>
-              <p className="text-sm text-gray-400 mb-4">
+            <div className="mt-8 p-5 rounded-2xl bg-gradient-to-br from-[var(--primary)]/20 to-[var(--primary)]/5 border border-[var(--primary)]/20">
+              <p className="text-sm font-bold text-[var(--primary-light)] mb-2">まずは無料相談</p>
+              <p className="text-sm text-[var(--text-secondary)] mb-4">
                 ホームページについてのご質問、お気軽にどうぞ。
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-sm font-bold rounded-full hover:shadow-lg hover:shadow-amber-500/25 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[var(--primary)] to-[var(--primary-dark)] text-[var(--background)] text-sm font-bold rounded-full hover:shadow-lg hover:shadow-[var(--primary)]/25 transition-all"
               >
                 お問い合わせ
               </Link>
@@ -97,9 +101,9 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      <div className="border-t border-[var(--border)]">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-          <p className="text-sm text-gray-600 text-center">
+          <p className="text-sm text-[var(--text-muted)] text-center">
             © 2026 Barウェブ / CraftLead. All rights reserved.
           </p>
         </div>
