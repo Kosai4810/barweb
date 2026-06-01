@@ -17,9 +17,9 @@ export function Header() {
           <Image
             src="/images/barweb-logo.png"
             alt="Barウェブ"
-            width={160}
-            height={40}
-            className="h-8 sm:h-10 w-auto"
+            width={240}
+            height={60}
+            className="h-10 sm:h-14 w-auto"
             priority
           />
         </Link>

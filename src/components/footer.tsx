@@ -15,9 +15,9 @@ export function Footer() {
               <Image
                 src="/images/barweb-logo.png"
                 alt="Barウェブ"
-                width={180}
-                height={45}
-                className="h-10 w-auto"
+                width={240}
+                height={60}
+                className="h-14 w-auto"
               />
             </Link>
             <p className="mt-6 text-base leading-relaxed text-[var(--text-secondary)] max-w-sm">
